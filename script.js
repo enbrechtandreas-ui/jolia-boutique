@@ -93,6 +93,7 @@
       ['.ueber-bild', 'links'], ['.ueber-grid > div:last-child > p', 'rechts', 110], ['.name-karte', 'zoom'],
       ['.zahlen > div', 'oben', 120], ['.stimmen figure', 'wechsel', 90], ['.quelle', 'unten'], ['.bewertungen .btn', 'zoom'],
       ['.versand-karte', 'wechsel'], ['.faq details', 'unten', 60],
+      ['.rkarte', 'unten', 110], ['.ratgeber figure.outfit', 'zoom'],
       ['.reel', 'unten', 150], ['.social-karten .karte', 'wechsel', 120], ['.kontakt-karten .karte', 'unten', 90]
     ];
     var alle = [];
