@@ -22,6 +22,52 @@
     new IntersectionObserver(function (e) { leiste.classList.toggle('sichtbar', !e[0].isIntersecting); }).observe(hero);
   }
 
+  // Live-Countdown: Di, Do, So um 18 Uhr (deutsche Zeit), ca. 2 Stunden live
+  var LIVE_TAGE = [2, 4, 0], LIVE_START = 18 * 60, LIVE_DAUER = 120;
+  var TAGNAMEN = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var countdown = document.querySelector('.live-countdown');
+  var leisteText = document.querySelector('.live-leiste');
+  function berlinJetzt() {
+    try {
+      var t = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (p) { t[p.type] = p.value; });
+      return { tag: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(t.weekday), min: +t.hour * 60 + +t.minute };
+    } catch (e) { var d = new Date(); return { tag: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  function dauer(m) {
+    var t = Math.floor(m / 1440), s = Math.floor(m % 1440 / 60), mi = m % 60;
+    if (t) return t + (t === 1 ? ' Tag ' : ' Tagen ') + s + ' Std.';
+    if (s) return s + ' Std. ' + mi + ' Min.';
+    return mi + ' Min.';
+  }
+  function liveStand() {
+    var j = berlinJetzt();
+    document.querySelectorAll('.zeiten-band [data-tag]').forEach(function (el) {
+      el.classList.toggle('heute', +el.getAttribute('data-tag') === j.tag);
+    });
+    if (!countdown) return;
+    var text, live = false;
+    if (LIVE_TAGE.indexOf(j.tag) > -1 && j.min >= LIVE_START && j.min < LIVE_START + LIVE_DAUER) {
+      live = true; text = '<strong style="color:#fff">Jetzt live auf Whatnot!</strong>&nbsp;Kommt vorbei ›';
+    } else {
+      for (var i = 0; i < 8; i++) {
+        var tag = (j.tag + i) % 7;
+        if (LIVE_TAGE.indexOf(tag) < 0 || (i === 0 && j.min >= LIVE_START)) continue;
+        var bis = i * 1440 + LIVE_START - j.min;
+        var wann = i === 0 ? 'Heute' : i === 1 ? 'Morgen' : TAGNAMEN[tag];
+        text = wann + ' um 18 Uhr live&nbsp;·&nbsp;<strong>noch ' + dauer(bis) + '</strong>';
+        break;
+      }
+    }
+    countdown.querySelector('.lc-text').innerHTML = text;
+    countdown.classList.toggle('ist-live', live);
+    countdown.hidden = false;
+    if (leisteText) leisteText.lastChild.textContent = live ? 'Jetzt live · Zur Live-Show' : 'Zur Live-Show · Di, Do, So 18 Uhr';
+  }
+  liveStand();
+  setInterval(liveStand, 30000);
+
   // Besucherstatistik (Umami, ohne Cookies): Klicks auf Whatnot, Instagram, TikTok, WhatsApp und E-Mail zählen
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
@@ -38,7 +84,7 @@
     // [Auswahl, Richtung ("wechsel" = abwechselnd links/rechts), Versatz zwischen Geschwistern in ms]
     var regeln = [
       ['.hero .eyebrow', 'oben'], ['.hero h1', 'links'], ['.hero .sub', 'links', 0, 150], ['.hero .lead', 'links', 0, 280],
-      ['.hero .ctas', 'unten', 0, 420], ['.hero-bild', 'rechts', 0, 200],
+      ['.hero .ctas', 'unten', 0, 420], ['.live-countdown', 'zoom', 0, 650],['.hero-bild', 'rechts', 0, 200],
       ['.zeiten-band > div', 'oben', 130], ['.erinnerung', 'unten'],
       ['main section .center > .eyebrow, .ueber-grid .eyebrow', 'oben'],
       ['main section h2', 'unten'], ['main section .intro', 'unten', 0, 120],
