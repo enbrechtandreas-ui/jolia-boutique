@@ -312,4 +312,25 @@ footer a:hover { color: var(--rose); }
   .kontakt-karten .karte span { font-size: 12px; overflow-wrap: normal; word-break: normal; }
 }
 
+/* Scroll-Animationen (nur aktiv, wenn script.js läuft: Klasse .anim am html-Element) */
+main { overflow-x: hidden; overflow-x: clip; }
+.anim .ani { opacity: 0; }
+.anim .ani.rein { opacity: 1; animation-duration: .95s; animation-timing-function: cubic-bezier(.2,.75,.25,1); animation-fill-mode: backwards; animation-delay: var(--d, 0s); }
+.anim .ani.rein[data-ani="links"] { animation-name: von-links; }
+.anim .ani.rein[data-ani="rechts"] { animation-name: von-rechts; }
+.anim .ani.rein[data-ani="oben"] { animation-name: von-oben; }
+.anim .ani.rein[data-ani="unten"] { animation-name: von-unten; }
+.anim .ani.rein[data-ani="zoom"] { animation-name: rein-zoom; }
+@keyframes von-links { from { opacity: 0; transform: translateX(-90px); } to { opacity: 1; transform: none; } }
+@keyframes von-rechts { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
+@keyframes von-oben { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
+@keyframes von-unten { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes rein-zoom { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+.hero-bild img, .ueber-bild img { transform: translateY(var(--py, 0px)); will-change: transform; }
+.lesefortschritt { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--rose), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@media (max-width: 880px) {
+  @keyframes von-links { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: none; } }
+  @keyframes von-rechts { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: none; } }
+}
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

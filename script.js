@@ -22,6 +22,70 @@
     new IntersectionObserver(function (e) { leiste.classList.toggle('sichtbar', !e[0].isIntersecting); }).observe(hero);
   }
 
+  // Scroll-Animationen: Elemente gleiten beim Hoch- und Runterscrollen von links, rechts, oben oder unten herein
+  var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!ruhig && 'IntersectionObserver' in window) {
+    // [Auswahl, Richtung ("wechsel" = abwechselnd links/rechts), Versatz zwischen Geschwistern in ms]
+    var regeln = [
+      ['.hero .eyebrow', 'oben'], ['.hero h1', 'links'], ['.hero .sub', 'links', 0, 150], ['.hero .lead', 'links', 0, 280],
+      ['.hero .ctas', 'unten', 0, 420], ['.hero-bild', 'rechts', 0, 200],
+      ['.zeiten-band > div', 'oben', 130], ['.erinnerung', 'unten'],
+      ['main section .center > .eyebrow, .ueber-grid .eyebrow', 'oben'],
+      ['main section h2', 'unten'], ['main section .intro', 'unten', 0, 120],
+      ['.schritt', 'unten', 160], ['.galerie-titel', 'links'],
+      ['.galerie figure', 'wechsel', 70], ['.fakten > div', 'zoom', 130], ['.hinweis', 'unten'],
+      ['.ueber-bild', 'links'], ['.ueber-grid > div:last-child > p', 'rechts', 110], ['.name-karte', 'zoom'],
+      ['.zahlen > div', 'oben', 120], ['.stimmen figure', 'wechsel', 90], ['.quelle', 'unten'], ['.bewertungen .btn', 'zoom'],
+      ['.versand-karte', 'wechsel'], ['.faq details', 'unten', 60],
+      ['.reel', 'unten', 150], ['.social-karten .karte', 'wechsel', 120], ['.kontakt-karten .karte', 'unten', 90]
+    ];
+    var alle = [];
+    regeln.forEach(function (r) {
+      var gruppen = new Map();
+      document.querySelectorAll(r[0]).forEach(function (el) {
+        if (el.classList.contains('ani')) return;
+        var p = el.parentNode, n = gruppen.get(p) || 0;
+        gruppen.set(p, n + 1);
+        el.classList.add('ani');
+        el.setAttribute('data-ani', r[1] === 'wechsel' ? (n % 2 ? 'rechts' : 'links') : r[1]);
+        var ms = (r[3] || 0) + Math.min(n, 6) * (r[2] || 0);
+        if (ms) el.style.setProperty('--d', ms + 'ms');
+        alle.push(el);
+      });
+    });
+    document.documentElement.classList.add('anim');
+    // hereinkommen, sobald ein Stück sichtbar ist
+    var rein = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('rein'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    // ganz aus dem Bild: zurücksetzen, damit es beim nächsten Vorbeiscrollen wieder hereingleitet
+    var raus = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (!e.isIntersecting) e.target.classList.remove('rein'); });
+    }, { threshold: 0 });
+    alle.forEach(function (el) { rein.observe(el); raus.observe(el); });
+
+    // Lesefortschritt oben und sanfte Tiefenwirkung (Parallax) der Fotos
+    var balken = document.createElement('div');
+    balken.className = 'lesefortschritt';
+    body.appendChild(balken);
+    var fotos = Array.prototype.slice.call(document.querySelectorAll('.hero-bild img, .ueber-bild img'));
+    var geplant = false;
+    function scrollBild() {
+      geplant = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      balken.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      fotos.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var mitte = r.top + r.height / 2 - window.innerHeight / 2;
+        img.style.setProperty('--py', Math.max(-24, Math.min(24, mitte * -0.08)).toFixed(1) + 'px');
+      });
+    }
+    window.addEventListener('scroll', function () { if (!geplant) { geplant = true; requestAnimationFrame(scrollBild); } }, { passive: true });
+    window.addEventListener('resize', scrollBild);
+    scrollBild();
+  }
+
   // Bild-Großansicht für die Galerie
   var zoom = document.querySelector('.bildzoom');
   var bilder = Array.prototype.slice.call(document.querySelectorAll('.galerie figure'));
