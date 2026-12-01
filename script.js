@@ -22,7 +22,17 @@
     new IntersectionObserver(function (e) { leiste.classList.toggle('sichtbar', !e[0].isIntersecting); }).observe(hero);
   }
 
-  // Scroll-Animationen: Elemente gleiten beim Hoch- und Runterscrollen von links, rechts, oben oder unten herein
+  // Besucherstatistik (Umami, ohne Cookies): Klicks auf Whatnot, Instagram, TikTok, WhatsApp und E-Mail zählen
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = a.getAttribute('href'), ziel = null;
+    if (/whatnot\.com/.test(h)) ziel = 'Whatnot'; else if (/instagram\.com/.test(h)) ziel = 'Instagram';
+    else if (/tiktok\.com/.test(h)) ziel = 'TikTok'; else if (/wa\.me/.test(h)) ziel = 'WhatsApp'; else if (/^mailto:/.test(h)) ziel = 'E-Mail';
+    if (ziel) window.umami.track('Klick ' + ziel, { wo: (a.closest('section, header, footer') || {}).id || a.className || 'seite' });
+  });
+
+  // Scroll-Animationen:Elemente gleiten beim Hoch- und Runterscrollen von links, rechts, oben oder unten herein
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!ruhig && 'IntersectionObserver' in window) {
     // [Auswahl, Richtung ("wechsel" = abwechselnd links/rechts), Versatz zwischen Geschwistern in ms]
