@@ -21,10 +21,10 @@
     body { background: radial-gradient(ellipse at 80% 0%, #3b2e30 0%, var(--dunkel) 60%) var(--dunkel); color: var(--text-hell); min-height: 100vh; }
     body { padding-bottom: 0 !important; }
     .chat { display: none; } /* WhatsApp steht hier schon als eigener Link */
-    .lb { max-width: 480px; margin: 0 auto; padding: 32px 20px 36px; }
+    .lb { max-width: 480px; margin: 0 auto; padding: 22px 20px 36px; }
     .lb-kopf { text-align: center; }
-    .lb-kopf img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 14px; border: 2px solid var(--gold); padding: 3px; }
-    .lb .live-countdown { opacity: 1 !important; transform: none !important; margin: 16px auto 0; padding: 10px 14px; font-size: 12px; letter-spacing: 0; }
+    .lb-kopf img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 14px; border: 2px solid var(--gold); padding: 3px; }
+    .lb .live-countdown { opacity: 1 !important; transform: none !important; margin: 16px auto 0; padding: 10px 14px; font-size: clamp(11px, 3.1vw, 13px); letter-spacing: 0; white-space: nowrap; }
     .lb h1 { font-size: 42px; }
     .lb-kopf p { color: #d9cec6; font-size: 15px; margin-top: 6px; }
     .lb-liste { list-style: none; display: grid; gap: 11px; margin-top: 22px; }
@@ -41,6 +41,21 @@
     .lb-liste a.haupt strong { font-size: 18px; }
     .lb-fuss { text-align: center; margin-top: 26px; font-size: 13px; color: #d9cec6; }
     .lb-fuss a { padding: 10px; display: inline-block; }
+    .lb h2 { font-size: 27px; margin: 26px 0 0; text-align: center; }
+    .lb h2 + .lb-liste { margin-top: 12px; }
+    .lb-sterne { display: inline-block; padding: 8px; font-size: 14px; text-decoration: none; }
+    .lb-kopf .live-countdown { margin-top: 6px; }
+    .lb-liste.zwei { grid-template-columns: 1fr 1fr; }
+    .lb-liste.zwei a { padding: 9px 13px; gap: 11px; }
+    .lb-liste a.wa { background: #1f7a4a; border-color: #1f7a4a; }
+    .lb-liste a.wa:hover { background: #196a3f; }
+    .lb-liste a.wa svg, .lb-liste a.wa small { color: #fff; }
+    .lb-liste a.wa svg { stroke: none; }
+    .lb-liste.zwei li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .lb-teilen { display: block; width: 100%; min-height: 52px; margin-top: 24px; border-radius: 999px; border: 1.5px solid var(--gold); background: none; color: var(--text-hell); font: 600 15px var(--sans); cursor: pointer; }
+    .lb-teilen:hover { background: rgba(201,164,108,.15); }
+    .lb-teilen:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 350px) { .lb-liste.zwei { grid-template-columns: 1fr; } .lb .live-countdown { white-space: normal; } }
   </style>
 </head>
 <body>
@@ -49,23 +64,45 @@
     <img src="img/lilija-ueber.webp" alt="Lilija von Jolia Boutique">
     <h1>Jolia Boutique</h1>
     <p>Damenmode live mit Lilija<br>Di, Do und So um 18 Uhr</p>
+    <a class="lb-sterne" href="https://www.whatnot.com/de-DE/user/joliaboutique/reviews" target="_blank" rel="noopener"><span class="sterne">★★★★★</span> 5,0 bei Whatnot</a>
     <a class="live-countdown" href="https://www.whatnot.com/user/joliaboutique" target="_blank" rel="noopener" hidden><span class="live-dot"></span><span class="lc-text"></span></a>
   </header>
 
   <ul class="lb-liste">
-    <li><a class="haupt" href="https://www.whatnot.com/user/joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span><strong>Whatnot</strong><small>Live zuschauen und einkaufen</small></span></a></li>
-    <li><a href="https://www.instagram.com/jolia.boutique/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span><strong>Instagram</strong><small>Neue Teile und Live-Erinnerungen</small></span></a></li>
-    <li><a href="https://www.tiktok.com/@jolia.boutique.lilija" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.5a4 4 0 1 1-4-4"/><path d="M13 3c.4 3 2.400 5 6 5"/></svg><span><strong>TikTok</strong><small>Kurze Videos</small></span></a></li>
-    <li><a href="https://www.youtube.com/@joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg><span><strong>YouTube</strong><small>Videos von Jolia Boutique</small></span></a></li>
-    <li><a href="https://www.twitch.tv/joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v11l-4 4h-4l-3 3v-3H4V3Z"/><path d="M11 8v4M16 8v4"/></svg><span><strong>Twitch</strong><small>Jolia Boutique auf Twitch</small></span></a></li>
-    <!-- FACEBOOK: sobald die Seite steht, Adresse eintragen und diese Kommentarzeichen entfernen
-    <li><a href="https://www.facebook.com/ADRESSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h-2a4 4 0 0 0-4 4v14M7 12h9"/></svg><span><strong>Facebook</strong><small>Jolia Boutique auf Facebook</small></span></a></li>
-    -->
-    <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span><strong>Webseite</strong><small>Über mich, Ratgeber und Fragen</small></span></a></li>
-    <li><a href="https://wa.me/491627587478" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.500 8.500 0 1 1 8.500 19L4 20Z"/></svg><span><strong>WhatsApp</strong><small>Schreib mir deine Frage</small></span></a></li>
+    <li><a class="haupt" href="https://www.whatnot.com/user/joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span><strong>Live bei Whatnot</strong><small>Zuschauen, fragen und einkaufen</small></span></a></li>
+    <li><a class="wa" href="https://wa.me/491627587478?text=Hallo%20Lilija%2C%20ich%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span><strong>WhatsApp</strong><small>Schreib mir deine Frage</small></span></a></li>
+    <li><a href="whatnot-anleitung.html" data-umami-event="Linkseite Anleitung"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/></svg><span><strong>Neu bei Whatnot?</strong><small>So kaufst du ein, Schritt für Schritt</small></span></a></li>
   </ul>
 
+  <h2>Folgt mir</h2>
+  <ul class="lb-liste zwei">
+    <li><a href="https://www.instagram.com/jolia.boutique/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span><strong>Instagram</strong><small>Erinnerungen</small></span></a></li>
+    <li><a href="https://www.tiktok.com/@jolia.boutique.lilija" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.5a4 4 0 1 1-4-4"/><path d="M13 3c.4 3 2.400 5 6 5"/></svg><span><strong>TikTok</strong><small>Kurze Videos</small></span></a></li>
+    <li><a href="https://www.youtube.com/@joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg><span><strong>YouTube</strong><small>Mein Kanal</small></span></a></li>
+    <li><a href="https://www.twitch.tv/joliaboutique" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v11l-4 4h-4l-3 3v-3H4V3Z"/><path d="M11 8v4M16 8v4"/></svg><span><strong>Twitch</strong><small>Mein Kanal</small></span></a></li>
+    <!-- FACEBOOK: sobald die Seite steht, Adresse eintragen und diese Kommentarzeichen entfernen
+    <li><a href="https://www.facebook.com/ADRESSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h-2a4 4 0 0 0-4 4v14M7 12h9"/></svg><span><strong>Facebook</strong><small>Meine Seite</small></span></a></li>
+    -->
+  </ul>
+
+  <h2>Mehr von mir</h2>
+  <ul class="lb-liste">
+    <li><a href="index.html" data-umami-event="Linkseite Webseite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span><strong>Webseite</strong><small>Über mich, Bewertungen und Fragen</small></span></a></li>
+    <li><a href="index.html#ratgeber" data-umami-event="Linkseite Ratgeber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14"/></svg><span><strong>Mode-Ratgeber</strong><small>Größen, Pflege und Outfit-Ideen</small></span></a></li>
+    <li><a href="mailto:kontakt.jolia@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><strong>E-Mail</strong><small>kontakt.jolia@gmail.com</small></span></a></li>
+  </ul>
+
+  <button class="lb-teilen" type="button">Seite an Freundinnen schicken</button>
   <footer class="lb-fuss"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </main>
+<script>
+  document.querySelector('.lb-teilen').addEventListener('click', function () {
+    var k = this, url = 'https://jolia-boutique.de/links';
+    if (window.umami) window.umami.track('Linkseite geteilt');
+    if (navigator.share) { navigator.share({ title: 'Jolia Boutique', url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { k.textContent = 'Link kopiert'; }, function () { k.textContent = url; });
+    else k.textContent = url;
+  });
+</script>
 </body>
 </html>
