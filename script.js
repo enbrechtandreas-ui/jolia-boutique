@@ -37,7 +37,7 @@
   }
   function dauer(m) {
     var t = Math.floor(m / 1440), s = Math.floor(m % 1440 / 60), mi = m % 60;
-    if (t) return t + (t === 1 ? ' Tag ' : ' Tagen ') + s + ' Std.';
+    if (t) return t + (t === 1 ? ' Tag ' : ' Tage ') + s + ' Std.';
     if (s) return s + ' Std. ' + mi + ' Min.';
     return mi + ' Min.';
   }
