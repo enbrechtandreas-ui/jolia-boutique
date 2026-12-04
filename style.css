@@ -196,6 +196,7 @@ footer a:hover { color: var(--rose); }
   .galerie figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .galerie figure:last-child:nth-child(odd) img { aspect-ratio: 4/3; }
   .kontakt-karten { grid-template-columns: repeat(2, 1fr); }
+  .kontakt-karten .karte:nth-last-child(-n+2) { grid-column: auto; }
   .fakten { grid-template-columns: 1fr; }
   .zahlen { grid-template-columns: repeat(2, 1fr); }
   .zahlen strong { font-size: 30px; }
@@ -217,9 +218,10 @@ footer a:hover { color: var(--rose); }
 .reel:hover img { transform: translateY(-4px); }
 .reel strong { font-family: var(--serif); font-size: 22px; font-weight: 500; }
 .reel span { font-size: 13.5px; color: var(--grau); }
-.social-karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 940px; margin: 40px auto 0; }
+.social-karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 940px; margin: 40px auto 0; }
 .kontakt-karten { grid-template-columns: repeat(4, 1fr); }
 .kontakt-karten .karte.haupt { grid-column: span 2; }
+.kontakt-karten .karte:nth-last-child(-n+2) { grid-column: span 2; }
 .kontakt-karten .karte span { overflow-wrap: anywhere; }
 .faq details p a { color: var(--taupe); }
 @media (max-width: 1100px) { .top nav a { margin-left: 18px; font-size: 13px; } }
@@ -227,6 +229,7 @@ footer a:hover { color: var(--rose); }
   .galerie-acc { grid-template-columns: repeat(2, 1fr); }
   .reels { grid-template-columns: 1fr; max-width: 320px; }
   .kontakt-karten { grid-template-columns: repeat(2, 1fr); }
+  .kontakt-karten .karte:nth-last-child(-n+2) { grid-column: auto; }
   .social-karten { grid-template-columns: repeat(2, 1fr); }
   .social-karten .karte { padding: 24px 8px; }
   .social-karten .karte span { font-size: 12px; }

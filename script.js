@@ -103,7 +103,7 @@
     if (!a || !window.umami) return;
     var h = a.getAttribute('href'), ziel = null;
     if (/whatnot\.com/.test(h)) ziel = 'Whatnot'; else if (/instagram\.com|ig\.me/.test(h)) ziel = 'Instagram';
-    else if (/tiktok\.com/.test(h)) ziel = 'TikTok'; else if (/youtube[.]com/.test(h)) ziel = 'YouTube'; else if (/twitch[.]tv/.test(h)) ziel = 'Twitch'; else if (/facebook[.]com/.test(h)) ziel = 'Facebook'; else if (/wa\.me/.test(h)) ziel = 'WhatsApp'; else if (/^mailto:/.test(h)) ziel = 'E-Mail';
+    else if (/tiktok\.com/.test(h)) ziel = 'TikTok'; else if (/youtube[.]com/.test(h)) ziel = 'YouTube'; else if (/twitch[.]tv/.test(h)) ziel = 'Twitch'; else if (/facebook[.]com/.test(h)) ziel = 'Facebook'; else if (/pinterest[.]/.test(h)) ziel = 'Pinterest'; else if (/wa\.me/.test(h)) ziel = 'WhatsApp'; else if (/^mailto:/.test(h)) ziel = 'E-Mail';
     if (ziel) window.umami.track('Klick ' + ziel, { wo: (a.closest('section, header, footer') || {}).id || a.className || 'seite' });
   });
 
